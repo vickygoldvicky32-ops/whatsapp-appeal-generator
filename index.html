@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>XtremeGPT Appeal Assistant</title>
+
+<style>
+body {
+  background:#000;
+  color:#00ff9f;
+  font-family:Consolas, monospace;
+}
+
+.container {
+  max-width:500px;
+  margin:auto;
+  padding:20px;
+}
+
+h1 {
+  text-align:center;
+  text-shadow:0 0 10px #00ff9f;
+}
+
+input, textarea {
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  background:#050505;
+  border:1px solid #00ff9f;
+  color:#00ff9f;
+}
+
+button {
+  width:100%;
+  padding:12px;
+  background:#00ff9f;
+  color:black;
+  border:none;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+button:hover {
+  background:#00cc7a;
+}
+
+#output {
+  border:1px solid #00ff9f;
+  padding:10px;
+  margin-top:10px;
+  white-space:pre-wrap;
+}
+
+.premium {
+  margin-top:20px;
+  border:1px dashed #00ff9f;
+  padding:15px;
+}
+
+a {
+  color:#00ff9f;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>XtremeGPT ⚡</h1>
+
+<p><b>WhatsApp Appeal Assistant</b></p>
+
+<input id="name" placeholder="Name on WhatsApp">
+<input id="number" placeholder="WhatsApp Number">
+<input id="email" placeholder="Email linked">
+<input id="device" placeholder="Device (Android/iPhone)">
+<input id="date" type="date">
+<textarea id="reason" placeholder="Explain what happened (optional)"></textarea>
+
+<button onclick="generate()">Generate Appeal</button>
+
+<div id="output"></div>
+
+<button onclick="submit()">Submit Appeal Data</button>
+
+<div class="premium">
+<h3>🔥 Premium Features</h3>
+<ul>
+<li>Priority Appeal Formatting</li>
+<li>Advanced Message Tone</li>
+<li>Faster Response Strategy Guide</li>
+</ul>
+
+<p>To activate premium, contact:</p>
+<p><b>@lordozaihimself1 (Telegram)</b></p>
+</div>
+
+<hr>
+
+<p style="font-size:12px;">
+⚠️ Disclaimer: This tool is not affiliated with WhatsApp. It only helps users generate appeal messages.
+</p>
+
+</div>
+
+<script>
+function generate() {
+
+  const msg = `Hello WhatsApp Support,
+
+I am writing to request a review of my account linked to ${number.value}, which was banned on ${date.value}. I believe this action may have been taken in error, as I have always tried to follow WhatsApp’s terms of service and community guidelines. I use the app on ${device.value} for personal communication and have not knowingly engaged in any activity that violates the platform’s policies.
+
+${reason.value}
+
+If there was any misunderstanding or flagged behavior, I would appreciate clarification so I can avoid such issues in the future. Kindly review my account and assist with restoring access at your earliest convenience.
+
+Thank you for your time and support.
+
+Email: ${email.value}`;
+
+  document.getElementById("output").innerText = msg;
+}
+
+function submit() {
+  fetch("/submit", {
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body: JSON.stringify({
+      name:name.value,
+      number:number.value,
+      email:email.value,
+      device:device.value,
+      date:date.value,
+      reason:reason.value
+    })
+  }).then(()=>alert("Submitted successfully"));
+}
+</script>
+
+</body>
+</html>
